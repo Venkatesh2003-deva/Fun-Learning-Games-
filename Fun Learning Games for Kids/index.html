@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlaySmart — Fun Learning Games for Kids</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🎮 PlaySmart</h1>
+    <h2>Fun Learning Games for Kids</h2>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+      <div class="timer-section">
+        <h3>Game Timer</h3>
+        <div id="timerDisplay">05:00</div>
+        <div class="timer-controls">
+          <button id="startTimerBtn">Start</button>
+          <button id="resetTimerBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <h3>Score</h3>
+        <div id="progressBar">
+          <div id="progressFill"></div>
+        </div>
+        <span id="progressText">0% Correct</span>
+        <div id="gameScores">
+          <p>Color Match: <span id="colorScore">0</span></p>
+          <p>Math Quest: <span id="mathScore">0</span></p>
+          <p>Memory Flip: <span id="memoryScore">0</span></p>
+        </div>
+        <button id="resetProgressBtn">Reset Progress</button>
+      </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="menu">
+      <button onclick="startGame('color')">🎨 Color Match</button>
+      <button onclick="startGame('math')">🔢 Math Quest</button>
+      <button onclick="startGame('memory')">🧩 Memory Flip</button>
+    </div>
+
+    <!-- Color Match -->
+    <div id="color" class="game-section">
+      <h2 id="colorText">Red</h2>
+      <div class="color-options">
+        <button onclick="checkColor('red')" style="background:red;">Red</button>
+        <button onclick="checkColor('blue')" style="background:blue;">Blue</button>
+        <button onclick="checkColor('green')" style="background:green;">Green</button>
+        <button onclick="checkColor('yellow')" style="background:gold;">Yellow</button>
+      </div>
+      <p id="colorResult"></p>
+      <button onclick="nextColor()">Next</button>
+      <button onclick="backToMenu()">🏠 Back</button>
+    </div>
+
+    <!-- Math Quest -->
+    <div id="math" class="game-section">
+      <h2 id="question">5 + 3 = ?</h2>
+      <input type="number" id="answer" placeholder="Enter answer" />
+      <button onclick="checkMath()">Check</button>
+      <p id="mathResult"></p>
+      <button onclick="nextQuestion()">Next</button>
+      <button onclick="backToMenu()">🏠 Back</button>
+    </div>
+
+    <!-- Memory Flip -->
+    <div id="memory" class="game-section">
+      <div class="memory-grid" id="memoryGrid"></div>
+      <button onclick="backToMenu()">🏠 Back</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
